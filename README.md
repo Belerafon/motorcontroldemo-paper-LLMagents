@@ -112,7 +112,13 @@ Every run has a folder in [`Условия и анализ траекторий/
 - `Условия опыта.txt` records the available baseline, model, agent environment, and exact task prompt. The format varies slightly because the files were captured during the experiment.
 - `Анализ_траектории.txt` analyzes the agent's file reads, edits, tool calls, builds, tests, and revisions. Language models participated in preparing these analyses. They are **not complete agent logs**. References such as `[L…–L…]` point to lines in a source log that is not included in this dataset.
 
-The [`Чек-листы экспертов/`](<Чек-листы экспертов/>) directory contains **123 completed forms for 74 runs**. Human reviewers completed these forms; some runs have forms from multiple reviewers. The forms include numeric scores and comments on code correctness, integration, preservation of existing behavior, completeness, tests, build results, regressions, function behavior, and experimental boundaries. If a run has no form, it was not evaluated by a human; a missing score must not be treated as zero. Blank form templates are not included.
+The [`Чек-листы экспертов/`](<Чек-листы экспертов/>) directory contains **123 human evaluation forms for 74 runs**. Several reviewers evaluated some of these runs. The forms include numeric scores and comments on code correctness, integration, preservation of existing behavior, completeness, tests, build results, regressions, function behavior, and experimental boundaries. If a run has no form, it was not evaluated by a human; a missing score must not be treated as zero. Blank form templates are not included.
+
+## Repeat evaluation by GPT-6.3 `Astra`
+
+The same folders contain **40 additional forms** named [`Чеклист_Astra.md`](<Чек-листы экспертов/LLM_test_promp1_r1/Чеклист_Astra.md>). GPT-6.3 `Astra` evaluated the first repetition of each combination of task, agent configuration and tool condition (`repeat_within_series = 1` in `run_metadata.csv`). Each form identifies the firmware commit and records scores for K6 (build), K7 (regressions) and K8 (function behavior), followed by the agent’s observations.
+
+Astra used command-line tools to build the firmware and test it on the microcontroller with the embedded motor model. Four builds failed. Under the scoring protocol these runs received zero for all three criteria, with no on-board tests. Exclude `Чеклист_Astra.md` when counting human assessments.
 
 ## Anonymization and publication scope
 
